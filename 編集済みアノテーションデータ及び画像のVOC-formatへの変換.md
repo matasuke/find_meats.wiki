@@ -6,6 +6,7 @@ labelimgを用いて編集されたアノテーションフォーマットはVO�
 そこで、各編集済みデータの命名規則を統一し、アノテーションフォーマットをVOCのものに変換する必要があります。
 
 以下のスクリプトで編集済みアノテーションファイル及びそれに対応する画像ファイルをまとめたVOCフォーマットのデータセットを構築することができます。
+
 '''
 pipenv run python ./find_meats/data/convert2voc_firmat.py \
 --dataset_name 'MEAT_MASTER2018' \
