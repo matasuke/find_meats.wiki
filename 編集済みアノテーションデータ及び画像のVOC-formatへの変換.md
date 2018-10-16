@@ -7,14 +7,14 @@ labelimgを用いて編集されたアノテーションフォーマットはVO�
 
 以下のスクリプトで編集済みアノテーションファイル及びそれに対応する画像ファイルをまとめたVOCフォーマットのデータセットを構築することができます。
 
-'''
+```
 pipenv run python ./find_meats/data/convert2voc_firmat.py \
 --dataset_name 'MEAT_MASTER2018' \
 --output_dir <path>/<to>/<preferred_di> \
 --dataset_dir <path>/<to>/<CICP_dir> \
 --validation_size None
 --test_size None
-'''
+```
 
 ## オプション詳細
 - dataset_name
