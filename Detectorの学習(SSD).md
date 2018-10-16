@@ -106,7 +106,7 @@ CHECKPOINT_PATHはzip形式で圧縮されているので事前に解凍して�
 ハイパーパラメーター多すぎてコード読み込まないとわからない部分も多いからそのうちやる。
 とりあえずは上記の設定でやってみる。
 
-## 性能評価
+# 性能評価
 テストデータを用いた性能評価は以下のスクリプトで実行できます。
 事前にMEAT_MASTER_2018のtestデータが必要です。
 ```
@@ -155,3 +155,7 @@ python eval_ssd_network.py \
 
 これもOption多すぎ、よく分からん。
 difficultをevaluationデータに含まないoptionがあるから、annotation時に設定してれば省くことができた模様。
+
+# ImageNetのみPre-trained
+imagenetのみをpre-trainする　scriptも提供されている。
+詳細は[SSD-Tensorflow](https://github.com/matasuke/SSD-Tensorflow)
