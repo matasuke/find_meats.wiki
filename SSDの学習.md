@@ -54,7 +54,7 @@ CHECKPOINT_PATHはzip形式で圧縮されているので事前に解凍して�
 
 ## オプション詳細
 |   parameter                       | default        | description                                               |
-|----------------------------------------------------------------------------------------------------------------|
+|-----------------------------------|----------------|-----------------------------------------------------------|
 | loss_alpha                        | 1              | Alpha parameter in the loss function.                     |
 | negative_rati                     | 3              | Negative ratio in the loss function.                      |
 | match_threshold                   | 0.5            | Matching threshold in the loss function.                  |
