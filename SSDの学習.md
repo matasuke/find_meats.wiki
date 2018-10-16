@@ -53,22 +53,15 @@ python ./find_meats/detector/train_ssd_network.py \
 CHECKPOINT_PATHはzip形式で圧縮されているので事前に解凍して下さい。
 
 ## オプション詳細
-|   parameter                       | default        | description                                                     
-                                             |
-|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| loss_alpha                        | 1              | Alpha parameter in the loss function.                                  
-                                             |
-| negative_rati                     | 3              | Negative ratio in the loss function.                            
-                                             |
-| match_threshold                   | 0.5            | Matching threshold in the loss function.                        
-                                             |    
-| train_dir                         | '/tmp/tfmodel/ | Directory where checkpoints and event logs are written to.      
-                                             |
-| num_clones                        | 1              | Number of model clones to deploy.                               
-                                             |
-| clone_on_cpu                      | False          | Use CPUs to deploy clones.                                      
-                                             |
-| num_readers                       | 4              | The number of parallel readers that read data from the dataset.                                     |
+|   parameter                       | default        | description                                               |
+|----------------------------------------------------------------------------------------------------------------|
+| loss_alpha                        | 1              | Alpha parameter in the loss function.                     |
+| negative_rati                     | 3              | Negative ratio in the loss function.                      |
+| match_threshold                   | 0.5            | Matching threshold in the loss function.                  |
+| train_dir                         | '/tmp/tfmodel/ | Directory where checkpoints and event logs are written to.|
+| num_clones                        | 1              | Number of model clones to deploy.                         |
+| clone_on_cpu                      | False          | Use CPUs to deploy clones.                                |
+| num_readers                       | 4              | The number of parallel readers that read data from the dataset.|
 | num_preprocessing_threads         | 4              | The number of threads used to create the batches.               
                                              |
 | log_every_n_steps                 | 10             | The frequency with which logs are print.                        
@@ -82,5 +75,5 @@ CHECKPOINT_PATHはzip形式で圧縮されているので事前に解凍して�
 | weight_decay                      | 0.00004        | The weight decay on the model weights                           
                                              |
 | optimizer                         | rmsprop        | The name of the optimizer, one of "adadelta", "adagrad", "adam","ftrl", "momentum", "sgd" or "rmsprop"|
-| adadelta_rho                      | 0.95           | The decay rate for adadelta.                                    |
+| adadelta_rho                      | 0.95           | The decay rate for adadelta.                                 |
 | adagrad_initial_accumulator_value | 
