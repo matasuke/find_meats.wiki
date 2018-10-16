@@ -6,7 +6,6 @@ labelimgを用いて編集されたアノテーションフォーマットはVO�
 そこで、各編集済みデータの命名規則を統一し、アノテーションフォーマットをVOCのものに変換する必要があります。
 
 以下のスクリプトで編集済みアノテーションファイル及びそれに対応する画像ファイルをまとめたVOCフォーマットのデータセットを構築することができます。
-
 ```
 pipenv run python ./find_meats/data/convert2voc_firmat.py \
 --dataset_name 'MEAT_MASTER2018' \
@@ -24,10 +23,11 @@ pipenv run python ./find_meats/data/convert2voc_firmat.py \
 - dataset_dir
   - アノテーションと画像を含むホームディレクトリ、google driveのCICPホームを指定すれば良い。
 - validation_size
-  - validationデータのサイズ
+  - validationデータのサイズ（未実装）
 - test_size
-  - testデータのサイズ
+  - testデータのサイズ（未実装）
 
 # 未実装
-validation及びtestのデータサイズは現在指定することができません。(データの分布を考慮しないとなると結構めんどい)
+validation及びtestのデータサイズの指定(データの分布を考慮しないとなると結構めんどい)
+
 データセットの分布可視化
