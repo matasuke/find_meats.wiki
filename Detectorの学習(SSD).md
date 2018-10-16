@@ -14,7 +14,7 @@ TRAIN_STATISTICS及びTEST_STATISTICS, SPLITS_TO_SIZESをデータセットの�
 変換対象となるデータセットは'find_meats/data/convert2voc_format.py'によりgogle drive内部の肉データをMEAT_MASTER_2018に変換したもうのです。
 以下スクリプトによってデータセットをtfrecordsフォーマットに変換します。
 
-'''
+```
 DATASET_DIR=<path>/<to>/<meat_master_2018>/train/
 OUTPUT_DIR=./find_meats/detector/tfrecords
 python find_meats/detector/tf_convert_data.py \
@@ -22,7 +22,7 @@ python find_meats/detector/tf_convert_data.py \
     --dataset_dir=${DATASET_DIR} \
     --output_name=meat_master_2018_train \
     --output_dir=${OUTPUT_DIR}
-'''
+```
 
 test,valデータを用いる場合は適宜オプションを変更して下さい。
 
@@ -105,3 +105,53 @@ CHECKPOINT_PATHはzip形式で圧縮されているので事前に解凍して�
 
 ハイパーパラメーター多すぎてコード読み込まないとわからない部分も多いからそのうちやる。
 とりあえずは上記の設定でやってみる。
+
+## 性能評価
+テストデータを用いた性能評価は以下のスクリプトで実行できます。
+事前にMEAT_MASTER_2018のtestデータが必要です。
+```
+TRAIN_DIR=./find_meats/detector/logs/
+DATASET_DIR=./find_meats/detector/tfrecords
+EVAL_DIR=${TRAIN_DIR}/eval
+python eval_ssd_network.py \
+    --eval_dir=${EVAL_DIR} \
+    --dataset_dir=${DATASET_DIR} \
+    --dataset_name=meat_master_2018 \
+    --dataset_split_name=test \
+    --model_name=ssd_300_vgg \
+    --checkpoint_path=${TRAIN_DIR} \
+    --wait_for_checkpoints=True \
+    --batch_size=1 \
+    --max_num_batches=500
+```
+
+## オプション詳細
+
+|   parameter                       | default        | description                                               |
+|-----------------------------------|----------------|-----------------------------------------------------------|
+| select_threshold                  | 0.01           | Selection threshold.                                      |
+| select_top_k                      | 400            | Select top-k detected bounding boxes.                     |
+| keep_top_k                        | 200            | Keep top-k detected objects.                              |
+| nms_threshold                     | 0.45           | Non-Maximum Selection threshold.                          |
+| matching_threshold                | 0.5            | Matching threshold with groundtruth objects.              |
+| eval_resize                       | 4              | Image resizing: None / CENTRAL_CROP / PAD_AND_RESIZE / WARP_RESIZE.  |
+| eval_image_size                   | None           | Eval image size.                                          |
+| remove_difficult                  | True           | Remove difficult objects from evaluation.                 |
+| num_classes                       | 21             | Number of classes to use in the dataset.                  |
+| batch_size                        | 1              | The number of samples in each batch.                      |
+| max_num_batches                   | None           | Max number of batches to evaluate by default use all.     |
+| master                            | ''             | The address of the TensorFlow master to use.              |
+| checkpoint_path                   | /tmp/tfmodel/  | The directory where the model was written to or an absolute path to a checkpoint file           |
+| eval_dir'                         | /tmp/tfmodel/  | Directory where the results are saved to.                 |
+| num_preprocessing_threads         | 4              | The number of threads used to create the batches.         |
+| dataset_name                      | imagenet       | The name of the dataset to load.                          |
+| dataset_split_name                | test           | The name of the train/test split.                         |
+| dataset_dir                       | None           | The directory where the dataset files are stored.         |
+| model_name                        | inception_v3   | The name of the architecture to evaluate.                 |
+| preprocessing_name                | None           | The name of the preprocessing to use. If left as `None`, then the model_name flag is used. |
+| moving_average_decay              | None           | The decay to use for the moving average. If left as None, then moving averages are not used. |
+| gpu_memory_fraction               | 0.1            | GPU memory fraction to use.                               |
+| wait_for_checkpoints              | False           | Wait for new checkpoints in the eval loop.               |
+
+これもOption多すぎ、よく分からん。
+difficultをevaluationデータに含まないoptionがあるから、annotation時に設定してれば省くことができた模様。
