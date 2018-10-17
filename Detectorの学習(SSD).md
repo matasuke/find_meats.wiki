@@ -109,6 +109,7 @@ CHECKPOINT_PATHはzip形式で圧縮されているので事前に解凍して�
 # 性能評価
 テストデータを用いた性能評価は以下のスクリプトで実行できます。
 事前にMEAT_MASTER_2018のtestデータが必要です。
+評価指標であるmAPについては[ここ](https://medium.com/@jonathan_hui/map-mean-average-precision-for-object-detection-45c121a31173)を参照
 ```
 TRAIN_DIR=./find_meats/detector/logs/
 DATASET_DIR=./find_meats/detector/tfrecords
