@@ -30,7 +30,7 @@ test,valデータを用いる場合は適宜オプションを変更して下さ
 SSDモデルの学習にはVGG300またはVGG512を用いてpre-trainedされたモデルを用いてfine-tunigします。
 基本的なトレーニングの方法は以下のとおりです。
 
-'''
+```
 DATASET_DIR=./find_meats/detector/tfrecords
 TRAIN_DIR=./find_meats/detector/logs/
 CHECKPOINT_PATH=./find_meats/detector/checkpoints/ssd_300_vgg.ckpt
@@ -48,7 +48,7 @@ python ./find_meats/detector/train_ssd_network.py \
     --optimizer=adam \
     --learning_rate=0.001 \
     --batch_size=32
-'''
+```
 
 CHECKPOINT_PATHはzip形式で圧縮されているので事前に解凍して下さい。
 
