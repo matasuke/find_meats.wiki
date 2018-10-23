@@ -6,7 +6,7 @@ SSD-tenforflowを用いてモデルの学習を行うには、事前にMEAT_MAST
 [matasuke/SSD-tensorflow](https://github.com/matasuke/SSD-Tensorflow)の
 'datasets/meat_master_2018.py'のデータ統計情報について編集します。
 
-TRAIN_STATISTICS及びTEST_STATISTICS, SPLITS_TO_SIZESをデータセットのにん任意の値に編集して下さい。
+TRAIN_STATISTICS及びTEST_STATISTICS, SPLITS_TO_SIZESをデータセットの任意の値に編集して下さい。
 これは今度、データセットの分布情報を自動取得するように修正する予定です。
 
 # MEAT_MASTER_2018の変換
