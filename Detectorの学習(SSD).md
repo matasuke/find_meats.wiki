@@ -16,6 +16,7 @@ TRAIN_STATISTICS及びTEST_STATISTICS, SPLITS_TO_SIZESをデータセットの�
 
 ```
 DATASET_DIR=<path>/<to>/<meat_master_2018>/train/
+mkdir ./find_meats/detector/tfrecords
 OUTPUT_DIR=./find_meats/detector/tfrecords
 python find_meats/detector/tf_convert_data.py \
     --dataset_name=meat_master \
