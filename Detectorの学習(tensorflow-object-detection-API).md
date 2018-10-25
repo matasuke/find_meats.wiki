@@ -96,4 +96,31 @@ q
 上記を実行すると1000行分のindexingを作成します。
 
 ### tfrecordsの作成
+以下のコマンドでtfrecordsへ変換できます。
+```
+pipenv run python ./find_meats/data/create_meat_master_tf_record.py \
+--dataset_dir data/MEAT_MASTER_2018/train \
+--output_dir ./data/detector/data output_name meat_master_2018 \
+--label_map_path data/detector/data/meat_master_label_map.pbtxt \
+--examples_path data/MEAT_MASTER_2018/train/meat_master_2018_train.txt \
+--val_ratio 0.05
+```
+
+#### オプション詳細
+- dataset_dir
+tfrecordsへ変換するデータセットを指定します。
+convert2voc_format.pyを用いて変換されたMEAT_MASTER_2018のデータセットを指定して下さい。
+
+- output_dir
+tfrecordsの出力先を指定します。
+
+- label_map_path
+class名とclass IDの対応関係を示したpbtxtファイルへのパスを指定します。
+pbtxtファイルのフォーマット詳細は'data/detector/data/meat_master_label_map.pbtxt'を参照して下さい。
+
+- examples_path 　
+examplesファイルへのパスを指定して下さい。
+
+- val_ratio
+  検証用のデータサイズを指定します。指定したデータセットからval_ratioの割合でランダムで選択されます。
 
