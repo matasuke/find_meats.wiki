@@ -129,9 +129,10 @@ examplesファイルへのパスを指定して下さい。
 その他のモデルについては、[Tensorflow detection model zoo](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/detection_model_zoo.md)で確認することができます。
 
 以下のコマンドで学習済みのモデルをダウンロードできます。
-'''
+
+```
 sh ./sh/download_pretrained_ssd_mobilenet_v1_fpn_coco.sh
-'''
+```
 
 configファイルの記述については[Configuring the Object Detection Training Pipeline](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/configuring_jobs.md)を参照。
 基本的にはデフォルトのファイル('./data/detector/models/model/ssd_mobilenet_v1_fpn_shared_box_predictor_640x640_coco14_sync.config') のデフォルト設定のままで学習を行います。
