@@ -125,15 +125,16 @@ examplesファイルへのパスを指定して下さい。
   検証用のデータサイズを指定します。指定したデータセットからval_ratioの割合でランダムで選択されます。
 
 ## configファイルの準備
-学習にはssd_resnet_50_fpn_cocoををfine tuningして行います。
+学習にはssdlite_mobilenet_v2_cocoをfine tuningして行います。
 その他のモデルについては、[Tensorflow detection model zoo](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/detection_model_zoo.md)で確認することができます。
 
 以下のコマンドで学習済みのモデルをダウンロードできます。
 
 ```
-sh ./sh/download_pretrained_ssd_mobilenet_v1_fpn_coco.sh
+sh ./sh/download_pretrained_ssdlite_mobilenet_v2_coco.sh
 ```
 
+configファイルは'data/object_detection_api'
 configファイルの記述については[Configuring the Object Detection Training Pipeline](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/configuring_jobs.md)を参照。
 基本的にはデフォルトのファイル('./data/detector/models/model/ssd_mobilenet_v1_fpn_shared_box_predictor_640x640_coco14_sync.config') のデフォルト設定のままで学習を行います。
 
