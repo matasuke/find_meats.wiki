@@ -42,7 +42,7 @@ cp /tmp/tflite/detect.tflite \
 ## アプリ作成
 apk作成
 ```
-bazel build -c opt —-cxxopt=’—-std=c++11' —-fat_apk_cpu=armeabi-v7a //tensorflow/contrib/lite/examples/android:tflite_demo
+bazel build -c opt --cxxopt='--std=c++11' --fat_apk_cpu=armeabi-v7a tensorflow/contrib/lite/examples/android:tflite_demo
 ```
 端末へのインストール
 ```
