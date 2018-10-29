@@ -5,7 +5,7 @@
 [Android NDK](https://developer.android.com/ndk/downloads/)は、解凍したらフォルダ名をndk-bundleに変更し、sdkフォルダへ移動。
 BazelがNDK15以上に非対応と書いてあるが、最新版では対応しているよう。現在の最新版は、Bazel0.18.0、SDK28、NDK16b。
 
-## ファイル変換
+## TensorFlow Lite用にファイルを変換
 環境変数を追加
 ```
 export CONFIG_FILE=gs://${YOUR_GCS_BUCKET}/data/pipeline.config
@@ -31,8 +31,12 @@ bazel run --config=opt tensorflow/contrib/lite/toco:toco -- \
 --inference_type=FLOAT \
 --allow_custom_ops``
 ```
-## ファイル変更
+## 変更
 
+```
+cp /tmp/tflite/detect.tflite \
+//tensorflow/contrib/lite/examples/android/app/src/main/assets
+```
 
 
 ## アプリ作成
