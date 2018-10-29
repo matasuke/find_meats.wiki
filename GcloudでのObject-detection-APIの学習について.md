@@ -175,3 +175,8 @@ python object_detection/export_inference_graph.py \
 ```
 output_directoryは適宜変更してください。
 デフォルトの状態だと、exported_graphs以下のディレクトリにモデルとfrozen graphが作成されます。
+
+
+## tensorflow graphの可視化
+上記で作成したinference modelはjupyter notebookを使用することで簡単に実験することができます。
+詳細は[ここ](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/running_notebook.md)を参照
