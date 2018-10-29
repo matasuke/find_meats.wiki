@@ -67,6 +67,7 @@ fine-tuningするために，学習済みのモデルファイルを指定しま
 先ほど作成したbucketの./data/以下に全て保存します．
 
 アップロードの方法は以下のとおりです．
+
 ```
 gsutil cp <path>/<to>/<file_to_upload> gs://${YOUR_GCS_BUCKET}/data/
 ```
@@ -87,7 +88,6 @@ BUCKETの構成は現段階で以下のようになっています．
 
 
 # モデルの学習
-```
 
 google cloud上でモデルの学習を始める前に、以下２つの作業を行う必要があります。
 
@@ -132,8 +132,9 @@ gcloud ml-engine jobs submit training object_detection_meat_master_`date +%m_%d_
     --pipeline_config_path=gs://${YOUR_GCS_BUCKET}/data/ssdlite_mobilenet_v2_coco.config 
 ```
 
+学習中のログは以下のコマンドで表示することができます。
 ```
-gcloud ml-engine jobs stream-logs <job name>で学習中のログを表示することができます。
+gcloud ml-engine jobs stream-logs <job name>
 ```
 
 # Tensorboard
@@ -168,7 +169,7 @@ model.ckpt-${CHECKPOINT_NUMBER}.meta
 gsutil cp gs://${YOUR_GCS_BUCKET}/model_dir/model.ckpt-${CHECKPOINT_NUMBER}.* .
 python object_detection/export_inference_graph.py \
     --input_type image_tensor \
-    --pipeline_config_path object_detection/samples/configs/faster_rcnn_resnet101_pets.config \
+    --pipeline_config_path object_detection/samples/configs/faster_rcnn_resnet101_pets.config \ # or find_meats/data/object_detection_api/data/config/ssd_mobilenet_v1_fpn_shared_box_predictor_640x640_coco14_sync.config
     --trained_checkpoint_prefix model.ckpt-${CHECKPOINT_NUMBER} \
     --output_directory exported_graphs
 ```
