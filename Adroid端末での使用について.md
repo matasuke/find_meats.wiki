@@ -1,10 +1,11 @@
-# 事前準備
+## 事前準備
 基本は[Object detection tutorial](https://medium.com/tensorflow/training-and-serving-a-realtime-mobile-object-detector-in-30-minutes-with-cloud-tpus-b78971cf1193)の**Running our model on Android**に従う。
 [TensorFlowをソースからビルド](https://www.tensorflow.org/install/source)し、
 [AndroidStudio](https://developer.android.com/studio/install)からSDK Managerを使ってSDKをインストール。
 [Android NDK](https://developer.android.com/ndk/downloads/)は、解凍したらフォルダ名をndk-bundleに変更し、sdkフォルダへ移動。
-BazelがNDK15以上に非対応と書いてあるが、Bazel0.18.0とNDK16bで動いた。
+BazelがNDK15以上に非対応と書いてあるが、最新版では対応しているよう。現在の最新版は、Bazel0.18.0、SDK28、NDK１６b。
 
-
+## ファイルの変更
+detect.tffile
 
  FIX IT
