@@ -40,7 +40,7 @@ cp /tmp/tflite/detect.tflite \
 
 
 ## アプリ作成
-apk作成
+apk作成[ここ](https://medium.com/@dribbleup/bunch-of-things-that-might-be-helpful-to-others-following-this-tutorial-a9960ade5b3f)を参考にオプションを少し変更
 ```
 bazel build -c opt --cxxopt='--std=c++11' --fat_apk_cpu=armeabi-v7a tensorflow/contrib/lite/examples/android:tflite_demo
 ```
