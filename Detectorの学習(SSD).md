@@ -11,7 +11,7 @@ TRAIN_STATISTICS及びTEST_STATISTICS, SPLITS_TO_SIZESをデータセットの�
 
 # MEAT_MASTER_2018の変換
 データ統計情報を編集したらtfrecordsフォーマットにデータを変換します。
-変換対象となるデータセットは'find_meats/data/convert2voc_format.py'によりgogle drive内部の肉データをMEAT_MASTER_2018に変換したもうのです。
+変換対象となるデータセットは'find_meats/data/convert2voc_format.py'によりgogle drive内部の肉データをMEAT_MASTER_2018に変換したものです。
 以下スクリプトによってデータセットをtfrecordsフォーマットに変換します。
 
 ```
