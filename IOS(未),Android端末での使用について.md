@@ -31,7 +31,7 @@ bazel run --config=opt tensorflow/contrib/lite/toco:toco -- \
 --inference_type=FLOAT \
 --allow_custom_ops``
 ```
-## 変更
+## 各種ファイル変更
 
 ```
 cp /tmp/tflite/detect.tflite \
