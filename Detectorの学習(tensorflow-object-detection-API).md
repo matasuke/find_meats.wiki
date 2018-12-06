@@ -17,7 +17,7 @@ cd ..
 git clone https://github.com/cocodataset/cocoapi.git
 cd cocoapi/PythonAPI
 make
-cp -r pycocotools ../../find_meats/find_meats/detector/models/research/
+cp -r pycocotools ../../find_meats/find_meats/detector/research/
 ```
 
 ### Protobuf(Ubuntu)
