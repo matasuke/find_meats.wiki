@@ -10,16 +10,16 @@ MEAT MASTER 2018はfind meatsを開発するために作成した物体検出用
 
 | types               |  images | objects |
 |---------------------|---------|---------|
-| raw beaf            | 196     | 385     |
-| half cooked beaf    | 234     | 399     |
-| cooked beaf         | 202     | 292     |
-| over cooked beaf    | 94      | 107     |
-| raw pork            | 114     | 150     |
-| half cooked pork    | 149     | 182     |
-| cooked pork         | 168     | 218     |
-| over cooked pork    | 21      | 24      |
-| raw chicken         | 70      | 149     |
-| half cooked chicken | 171     | 294     |
-| cooked chicken      | 201     | 138     |
-| over cooked chicken | 121     | 138     |
-| total               | 873     | 2629    |
+| raw beaf            | 203     | 403     |
+| half cooked beaf    | 237     | 406     |
+| cooked beaf         | 206     | 296     |
+| over cooked beaf    | 108     | 138     |
+| raw pork            | 130     | 214     |
+| half cooked pork    | 159     | 196     |
+| cooked pork         | 193     | 260     |
+| over cooked pork    | 57      | 116     |
+| raw chicken         | 115     | 273     |
+| half cooked chicken | 178     | 305     |
+| cooked chicken      | 214     | 320     |
+| over cooked chicken | 139     | 164     |
+| total               | 997     | 3091    |
